@@ -1,11 +1,15 @@
 # Spatial-reward alpha for coordinated PPO.
 # Chosen on validation route seeds only. Test seeds were not used.
-alpha: 0.75
-reward_alpha: 0.75
+alpha: 0.0
+reward_alpha: 0.25
 scenario: grid4x4
 demand: default
 train_seed: 0
-episodes: 8
+train_seeds:
+- 0
+- 1
+- 2
+episodes: 50
 neighbor_obs: 'on'
 validation_seeds:
 - 5
@@ -15,10 +19,398 @@ validation_seeds:
 - 9
 scores:
 - alpha: 0.0
-  avg_waiting_time: 376.0743965686175
+  avg_waiting_time: 0.9052941243239004
+  throughput: 1456.8666666666668
+  avg_queue: 7.117037037037036
+  teleports: 0.0
+  by_train_seed:
+  - train_seed: 0
+    avg_waiting_time: 0.79339004514471
+    throughput: 1456.6
+    avg_queue: 6.933055555555555
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 0.7367627859825909
+      throughput: 1455.0
+      avg_queue: 6.838888888888889
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 0.7985339131610298
+      throughput: 1457.0
+      avg_queue: 6.972222222222222
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 0.7238543858734198
+      throughput: 1457.0
+      avg_queue: 6.658333333333333
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 0.8558267676121185
+      throughput: 1457.0
+      avg_queue: 7.120833333333334
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 0.851972373094391
+      throughput: 1457.0
+      avg_queue: 7.075
+      teleports: 0.0
+  - train_seed: 1
+    avg_waiting_time: 1.068396520728263
+    throughput: 1457.2
+    avg_queue: 7.268055555555556
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 1.0331922167720498
+      throughput: 1458.0
+      avg_queue: 7.375
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 1.0416820827265816
+      throughput: 1457.0
+      avg_queue: 7.277777777777778
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 1.1870338951478532
+      throughput: 1456.0
+      avg_queue: 7.415277777777778
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 1.0910367742659022
+      throughput: 1458.0
+      avg_queue: 7.258333333333334
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 0.9890376347289286
+      throughput: 1457.0
+      avg_queue: 7.013888888888889
+      teleports: 0.0
+  - train_seed: 2
+    avg_waiting_time: 0.8540958070987283
+    throughput: 1456.8
+    avg_queue: 7.15
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 0.8759709823724301
+      throughput: 1457.0
+      avg_queue: 7.104166666666667
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 0.77668348494904
+      throughput: 1460.0
+      avg_queue: 7.002777777777778
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 0.8596885073774458
+      throughput: 1456.0
+      avg_queue: 7.3180555555555555
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 0.9125506218461443
+      throughput: 1456.0
+      avg_queue: 7.395833333333333
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 0.8455854389485821
+      throughput: 1455.0
+      avg_queue: 6.929166666666666
+      teleports: 0.0
 - alpha: 0.25
-  avg_waiting_time: 345.7376859354448
+  avg_waiting_time: 1.0658307303483532
+  throughput: 1455.2
+  avg_queue: 7.453055555555555
+  teleports: 0.0
+  by_train_seed:
+  - train_seed: 0
+    avg_waiting_time: 1.2683544012502554
+    throughput: 1455.4
+    avg_queue: 7.619166666666667
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 1.3228767010857854
+      throughput: 1456.0
+      avg_queue: 7.472222222222222
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 1.2790946557635043
+      throughput: 1457.0
+      avg_queue: 7.7125
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 1.2361428141204855
+      throughput: 1454.0
+      avg_queue: 7.611111111111111
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 1.1557329230807436
+      throughput: 1455.0
+      avg_queue: 7.575
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 1.3479249122007588
+      throughput: 1455.0
+      avg_queue: 7.725
+      teleports: 0.0
+  - train_seed: 1
+    avg_waiting_time: 0.9530468147854027
+    throughput: 1455.4
+    avg_queue: 7.262777777777778
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 0.9901806110626173
+      throughput: 1456.0
+      avg_queue: 7.231944444444444
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 0.937760218031191
+      throughput: 1454.0
+      avg_queue: 7.076388888888889
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 0.9448479921585121
+      throughput: 1458.0
+      avg_queue: 7.458333333333333
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 0.9196863044350453
+      throughput: 1454.0
+      avg_queue: 7.2555555555555555
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 0.972758948239648
+      throughput: 1455.0
+      avg_queue: 7.291666666666667
+      teleports: 0.0
+  - train_seed: 2
+    avg_waiting_time: 0.9760909750094017
+    throughput: 1454.8
+    avg_queue: 7.477222222222222
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 1.034105103491797
+      throughput: 1455.0
+      avg_queue: 7.5472222222222225
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 1.0080847483939968
+      throughput: 1453.0
+      avg_queue: 7.565277777777778
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 0.9181580050296468
+      throughput: 1454.0
+      avg_queue: 7.4375
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 0.9254686312036351
+      throughput: 1456.0
+      avg_queue: 7.420833333333333
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 0.9946383869279332
+      throughput: 1456.0
+      avg_queue: 7.415277777777778
+      teleports: 0.0
 - alpha: 0.5
-  avg_waiting_time: 289.33258134007826
+  avg_waiting_time: 1.5972804666709484
+  throughput: 1455.2666666666667
+  avg_queue: 8.964444444444444
+  teleports: 0.0
+  by_train_seed:
+  - train_seed: 0
+    avg_waiting_time: 1.679290027135964
+    throughput: 1455.0
+    avg_queue: 9.735277777777778
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 1.5551322628935644
+      throughput: 1454.0
+      avg_queue: 9.45
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 1.7862202854497917
+      throughput: 1455.0
+      avg_queue: 10.115277777777777
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 1.7113668164623679
+      throughput: 1457.0
+      avg_queue: 9.840277777777779
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 1.687306684949101
+      throughput: 1454.0
+      avg_queue: 9.65
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 1.656424085924997
+      throughput: 1455.0
+      avg_queue: 9.620833333333334
+      teleports: 0.0
+  - train_seed: 1
+    avg_waiting_time: 1.555482976155435
+    throughput: 1455.0
+    avg_queue: 8.590555555555556
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 1.5423417202791339
+      throughput: 1453.0
+      avg_queue: 8.95138888888889
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 1.50132715599592
+      throughput: 1455.0
+      avg_queue: 8.302777777777777
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 1.5471474685894608
+      throughput: 1455.0
+      avg_queue: 8.529166666666667
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 1.5395683583231623
+      throughput: 1460.0
+      avg_queue: 8.661111111111111
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 1.6470301775894987
+      throughput: 1452.0
+      avg_queue: 8.508333333333333
+      teleports: 0.0
+  - train_seed: 2
+    avg_waiting_time: 1.557068396721446
+    throughput: 1455.8
+    avg_queue: 8.567499999999999
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 1.7523599894837396
+      throughput: 1454.0
+      avg_queue: 8.77361111111111
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 1.59436429344885
+      throughput: 1454.0
+      avg_queue: 8.4625
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 1.5007067693962035
+      throughput: 1458.0
+      avg_queue: 8.747222222222222
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 1.5382680136930664
+      throughput: 1457.0
+      avg_queue: 8.55
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 1.3996429175853702
+      throughput: 1456.0
+      avg_queue: 8.304166666666667
+      teleports: 0.0
 - alpha: 0.75
-  avg_waiting_time: 182.3961637154095
+  avg_waiting_time: 2.384624023777333
+  throughput: 1454.0
+  avg_queue: 10.375092592592592
+  teleports: 0.0
+  by_train_seed:
+  - train_seed: 0
+    avg_waiting_time: 2.301508975967171
+    throughput: 1454.0
+    avg_queue: 10.334444444444443
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 2.240136173046956
+      throughput: 1452.0
+      avg_queue: 10.291666666666666
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 2.280348292901819
+      throughput: 1457.0
+      avg_queue: 10.284722222222221
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 2.170499186076245
+      throughput: 1455.0
+      avg_queue: 10.305555555555555
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 2.3712878884314867
+      throughput: 1455.0
+      avg_queue: 10.170833333333333
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 2.4452733393793493
+      throughput: 1451.0
+      avg_queue: 10.619444444444444
+      teleports: 0.0
+  - train_seed: 1
+    avg_waiting_time: 2.7232222201429526
+    throughput: 1454.4
+    avg_queue: 10.098055555555558
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 2.636941550800732
+      throughput: 1454.0
+      avg_queue: 10.068055555555556
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 2.665843130497261
+      throughput: 1455.0
+      avg_queue: 10.319444444444445
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 2.3473739984613657
+      throughput: 1454.0
+      avg_queue: 9.958333333333334
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 3.656119129043979
+      throughput: 1454.0
+      avg_queue: 10.159722222222221
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 2.309833291911424
+      throughput: 1455.0
+      avg_queue: 9.984722222222222
+      teleports: 0.0
+  - train_seed: 2
+    avg_waiting_time: 2.1291408752218755
+    throughput: 1453.6
+    avg_queue: 10.692777777777778
+    teleports: 0.0
+    validation:
+    - validation_seed: 5
+      avg_waiting_time: 1.9655600937315751
+      throughput: 1453.0
+      avg_queue: 10.588888888888889
+      teleports: 0.0
+    - validation_seed: 6
+      avg_waiting_time: 2.2470889810552768
+      throughput: 1455.0
+      avg_queue: 10.6875
+      teleports: 0.0
+    - validation_seed: 7
+      avg_waiting_time: 2.057926338882082
+      throughput: 1451.0
+      avg_queue: 10.67361111111111
+      teleports: 0.0
+    - validation_seed: 8
+      avg_waiting_time: 2.040896374191804
+      throughput: 1453.0
+      avg_queue: 10.404166666666667
+      teleports: 0.0
+    - validation_seed: 9
+      avg_waiting_time: 2.334232588248637
+      throughput: 1456.0
+      avg_queue: 11.109722222222222
+      teleports: 0.0
