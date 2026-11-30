@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Mean training curves with a 95% t-interval across seeds.
 
-    python scripts/plot_train_curves.py --scenario grid4x4 --method ql dqn ippo shared_ppo
+    python scripts/plot_train_curves.py --scenario grid4x4 --method ql dqn ippo shared_ppo coordinated_ppo obs_only reward_only
 
-Reads results/raw/train_curves/<method>_<scenario>_seed*.csv
-(columns episode, mean_system_waiting_time). A method with no files is printed
-and skipped. Max-Pressure's test mean, when
+Reads results/raw/train_curves/<method>_<scenario>_seed*.csv for standard
+methods and coordinated_ppo_<scenario>_obs_<on|off>_alpha<tag>_seed*.csv for
+coordinated_ppo, obs_only, and reward_only (using alphas from configs/frozen.yaml).
+A method with no files is printed and skipped. Max-Pressure's test mean, when
 results/raw/<scenario>/default/max_pressure.csv exists, is a dashed line.
 """
 
@@ -27,7 +28,9 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from src.evaluation.plot_style import color_for  # noqa: E402
+from scripts.ablation_table import variant_alphas  # noqa: E402
+from src.agents.coordinated_ppo import ABLATIONS, FROZEN_PATH, alpha_tag  # noqa: E402
+from src.evaluation.plot_style import color_for, label_for  # noqa: E402
 from src.evaluation.stats import ci95  # noqa: E402
 
 RAW = REPO_ROOT / "results" / "raw"
@@ -48,6 +51,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser.add_argument("--smooth", type=int, default=5, help="Rolling window applied per seed. Default 5.")
     parser.add_argument("--curves-dir", type=Path, default=RAW / "train_curves")
     parser.add_argument("--raw", type=Path, default=RAW, help="Root of evaluate() CSVs.")
+    parser.add_argument("--frozen", type=Path, default=FROZEN_PATH, help="Frozen alpha config for coordinated ablations.")
     args = parser.parse_args(argv)
     if args.smooth < 1:
         raise ValueError(f"--smooth must be at least 1, got {args.smooth}.")
@@ -68,13 +72,27 @@ def smooth_series(values: np.ndarray, window: int) -> np.ndarray:
     )
 
 
-def load_method(curves_dir: Path, method: str, scenario: str, window: int) -> pd.DataFrame | None:
-    """One row per episode and seed, after the per-seed rolling mean."""
-    pattern = f"{method}_{scenario}_seed*.csv"
-    paths = [path for path in sorted(curves_dir.glob(pattern)) if SEED_NAME.search(path.name)]
-    if not paths:
-        print(f"missing {method} curves matching {pattern} in {_display(curves_dir)}")
-        return None
+def curve_pattern(
+    method: str,
+    scenario: str,
+    alphas: dict[str, float | None] | None = None,
+) -> tuple[str | None, float | None]:
+    """Return ``(glob_pattern, alpha)`` for ``method`` on ``scenario``."""
+    if method not in ABLATIONS:
+        return f"{method}_{scenario}_seed*.csv", None
+    spec = ABLATIONS[method]
+    obs = "on" if spec["neighbor_obs"] else "off"
+    if spec["alpha_key"] is None:
+        alpha: float | None = 0.0
+    else:
+        alpha = None if alphas is None else alphas.get(method)
+    if alpha is None:
+        print(f"missing frozen alpha for {method}; skipping")
+        return None, None
+    return f"coordinated_ppo_{scenario}_obs_{obs}_alpha{alpha_tag(alpha)}_seed*.csv", alpha
+
+
+def _load_paths(paths: list[Path], window: int) -> pd.DataFrame | None:
     frames = []
     for path in paths:
         frame = pd.read_csv(path)
@@ -95,6 +113,34 @@ def load_method(curves_dir: Path, method: str, scenario: str, window: int) -> pd
     if not frames:
         return None
     return pd.concat(frames, ignore_index=True)
+
+
+def load_method(
+    curves_dir: Path,
+    method: str,
+    scenario: str,
+    window: int,
+    alphas: dict[str, float | None] | None = None,
+) -> pd.DataFrame | None:
+    """One row per episode and seed, after the per-seed rolling mean."""
+    pattern, _alpha = curve_pattern(method, scenario, alphas)
+    if pattern is None:
+        return None
+    paths = [path for path in sorted(curves_dir.glob(pattern)) if SEED_NAME.search(path.name)]
+    if not paths:
+        print(f"missing {method} curves matching {pattern} in {_display(curves_dir)}")
+        return None
+    return _load_paths(paths, window)
+
+
+def combined_label(methods: list[str], alpha: float | None) -> str:
+    """Readable legend label for one method or merged methods sharing the same files."""
+    if len(methods) == 1:
+        return label_for(methods[0])
+    joined = " = ".join(label_for(method) for method in methods)
+    if alpha is not None:
+        return f"{joined} (alpha {alpha_tag(alpha)})"
+    return joined
 
 
 def summarize_curves(frame: pd.DataFrame) -> pd.DataFrame:
@@ -130,18 +176,18 @@ def max_pressure_mean(path: Path) -> float | None:
 
 
 def save_figure(
-    summaries: list[tuple[str, pd.DataFrame, int]],
+    summaries: list[tuple[str, str, pd.DataFrame, int]],
     scenario: str,
     reference: float | None,
     path: Path,
 ) -> None:
     fig, ax = plt.subplots(figsize=(7.5, 4.2))
-    for index, (method, summary, n_seeds) in enumerate(summaries):
-        color = color_for(method, index)
+    for index, (color_key, label, summary, n_seeds) in enumerate(summaries):
+        color = color_for(color_key, index)
         episode = summary["episode"].to_numpy()
         mean = summary["mean"].to_numpy()
         half = summary["half"].to_numpy(dtype=float)
-        ax.plot(episode, mean, color=color, label=f"{method} (n={n_seeds})")
+        ax.plot(episode, mean, color=color, label=f"{label} (n={n_seeds})")
         ax.fill_between(
             episode,
             mean - half,
@@ -155,7 +201,7 @@ def save_figure(
             reference,
             color=color_for("max_pressure"),
             linestyle="--",
-            label="Max-Pressure",
+            label=label_for("max_pressure"),
         )
     ax.set_xlabel("Training episode")
     ax.set_ylabel("Mean waiting time (s)")
@@ -170,12 +216,56 @@ def save_figure(
 
 def main(argv: list[str] | None = None) -> None:
     args = parse_args(argv)
-    summaries = []
+    needs_frozen = any(
+        method in ABLATIONS and ABLATIONS[method]["alpha_key"] is not None
+        for method in args.method
+    )
+    alphas = variant_alphas(args.frozen) if needs_frozen else None
+
+    grouped: list[dict[str, object]] = []
+    by_paths: dict[tuple[Path, ...], dict[str, object]] = {}
     for method in args.method:
-        loaded = load_method(args.curves_dir, method, args.scenario, args.smooth)
+        pattern, alpha = curve_pattern(method, args.scenario, alphas)
+        if pattern is None:
+            continue
+        paths = [path for path in sorted(args.curves_dir.glob(pattern)) if SEED_NAME.search(path.name)]
+        if not paths:
+            print(f"missing {method} curves matching {pattern} in {_display(args.curves_dir)}")
+            continue
+        key = tuple(path.resolve() for path in paths)
+        if key in by_paths:
+            entry = by_paths[key]
+            methods = entry["methods"]
+            assert isinstance(methods, list)
+            if method not in methods:
+                methods.append(method)
+            continue
+        loaded = _load_paths(paths, args.smooth)
         if loaded is None:
             continue
-        summaries.append((method, summarize_curves(loaded), int(loaded["seed"].nunique())))
+        entry = {
+            "methods": [method],
+            "alpha": alpha,
+            "pattern": pattern,
+            "summary": summarize_curves(loaded),
+            "n_seeds": int(loaded["seed"].nunique()),
+        }
+        by_paths[key] = entry
+        grouped.append(entry)
+
+    summaries: list[tuple[str, str, pd.DataFrame, int]] = []
+    for entry in grouped:
+        methods = entry["methods"]
+        assert isinstance(methods, list)
+        alpha = entry["alpha"]
+        label = combined_label(methods, alpha if isinstance(alpha, float) else None)
+        if len(methods) > 1:
+            print(
+                f"note: {', '.join(methods)} resolve to the same files "
+                f"({entry['pattern']}); plotting once as '{label}'"
+            )
+        summaries.append((methods[0], label, entry["summary"], entry["n_seeds"]))
+
     reference_path = args.raw / args.scenario / "default" / "max_pressure.csv"
     reference = max_pressure_mean(reference_path)
     if reference is not None:
