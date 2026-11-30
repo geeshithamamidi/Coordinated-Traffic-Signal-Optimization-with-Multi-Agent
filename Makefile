@@ -20,3 +20,4 @@ curves: curves-single curves-grid4x4
 results: curves
 	python scripts/aggregate_results.py --scenario single grid4x4
 	python scripts/ablation_table.py
+	python scripts/robustness_figures.py
