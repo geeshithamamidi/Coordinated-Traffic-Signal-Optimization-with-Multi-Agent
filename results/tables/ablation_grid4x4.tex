@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Ablation on grid4x4 (default demand). Neighbor observations and the spatial reward are added to shared PPO. Cells are mean $\pm$ 95\% CI. $p$ is the Holm-adjusted two-sided test of average waiting time against shared PPO.}
+\label{tab:ablation_grid4x4}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccccc}
+\toprule
+Variant & Neighbor obs & Alpha & Wait (s) & Queue (veh) & Trip (s) & Throughput (veh) & p vs shared PPO \\
+\midrule
+Shared PPO & off & 0 & 0.39 $\pm$ 0.06 & 5.07 $\pm$ 0.42 & 145.11 $\pm$ 1.58 & \textbf{1458.80 $\pm$ 1.72} & --- \\
+Obs only & on & 0 & 0.51 $\pm$ 0.05 & 5.81 $\pm$ 0.34 & 147.57 $\pm$ 1.18 & 1458.27 $\pm$ 1.43 & 0.009 \\
+Reward only & off & 0.25 & \textbf{0.39 $\pm$ 0.03} & \textbf{5.02 $\pm$ 0.29} & \textbf{144.79 $\pm$ 1.83} & 1458.53 $\pm$ 1.03 & 0.836 \\
+Coordinated PPO & on & 0 & 0.51 $\pm$ 0.05 & 5.81 $\pm$ 0.34 & 147.57 $\pm$ 1.18 & 1458.27 $\pm$ 1.43 & 0.009 \\
+\bottomrule
+\end{tabular}}
+\end{table}
