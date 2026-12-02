@@ -1,0 +1,15 @@
+\begin{table}[t]
+\centering
+\caption{Independent learners on grid4x4 (default demand), mean $\pm$ 95\% CI over training seeds 0--2, evaluated on test seeds 10--14.}
+\label{tab:independent_grid4x4}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccc}
+\toprule
+Method & Wait (s) & Queue (veh) & Trip (s) & Throughput (veh) \\
+\midrule
+Independent DQN & 176.27 $\pm$ 206.76 & 107.17 $\pm$ 118.93 & 250.90 $\pm$ 27.71 & 1234.80 $\pm$ 350.76 \\
+Independent PPO & 200.85 $\pm$ 40.62 & 46.87 $\pm$ 11.40 & 208.24 $\pm$ 25.62 & 1393.73 $\pm$ 31.27 \\
+Independent Q-learning & \textbf{26.38 $\pm$ 45.09} & \textbf{19.47 $\pm$ 4.67} & \textbf{182.64 $\pm$ 10.29} & \textbf{1443.47 $\pm$ 4.14} \\
+\bottomrule
+\end{tabular}}
+\end{table}
